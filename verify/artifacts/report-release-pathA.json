@@ -1,0 +1,586 @@
+{
+  "tag": "release-pathA",
+  "base": "http://127.0.0.1:8099",
+  "path": "A",
+  "ok": true,
+  "checks": [
+    {
+      "name": "看板展示合成稽核合格记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "看板内部区可见稽核原话（维护端）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "看板列出已核准 90% 统计",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B1 编号正确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B1 汇总 90%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B1 原范围写明 2 卷",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "B1 原范围把乙卷误计为在范围内",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "印制校样列表保留获准正文 strong 强调",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "学校页校样正文含 strong 强调",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "学校页校样正文含 em 强调",
+      "ok": true,
+      "detail": "['更正范围生效后，按新通报范围重新核收', '在获准范围内']"
+    },
+    {
+      "name": "学校页当次通报为 B1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "学校页 B1 显示 90%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "学校页 B1 范围含甲、乙",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "学校页 B1 复查状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[B1] 学校 DOM 不出现「稽核原话密记」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[B1] 学校 DOM 不出现「复查讨论密记」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[B1] 学校 DOM 不出现「2026-12-09」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[B1] 学校 DOM 不出现「教务讨论日期」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "已登记通报回执编号",
+      "ok": true,
+      "detail": "HR-EDITION-01-004"
+    },
+    {
+      "name": "原申请引用 B1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "甲卷已核验在途回执已登记",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "登记后按钮消失（不重复登记）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B1 HTML 含「<strong>通报所载获准范围</strong>」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-B1.html"
+    },
+    {
+      "name": "B1 HTML 含「<em>更正范围生效后，按新通报范围重新核收</em>」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-B1.html"
+    },
+    {
+      "name": "B1 HTML 含「90%」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-B1.html"
+    },
+    {
+      "name": "B1 HTML 含「TB-EDITION-01-90」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-B1.html"
+    },
+    {
+      "name": "B1 HTML 含「获准校样正文」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-B1.html"
+    },
+    {
+      "name": "B1 HTML 无敏感信息「稽核原话密记」",
+      "ok": true,
+      "detail": "leak in release-pathA-school-delivery-B1.html"
+    },
+    {
+      "name": "B1 HTML 无敏感信息「复查讨论密记」",
+      "ok": true,
+      "detail": "leak in release-pathA-school-delivery-B1.html"
+    },
+    {
+      "name": "B1 HTML 无敏感信息「2026-12-09」",
+      "ok": true,
+      "detail": "leak in release-pathA-school-delivery-B1.html"
+    },
+    {
+      "name": "B1 HTML 无敏感信息「教务讨论日期」",
+      "ok": true,
+      "detail": "leak in release-pathA-school-delivery-B1.html"
+    },
+    {
+      "name": "主管登记需复查教务讨论",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "看板内部保留讨论日期 2026-12-09",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "统计员保存拟稿 60%",
+      "ok": true,
+      "detail": "60%\n拟稿\n林统计（统计员） · 2026-12-11 · 复查中汇总百分比未定期间保存的拟稿；未经核准，不签发、不供学校引用。"
+    },
+    {
+      "name": "卷数更正范围仅甲卷、排除乙卷",
+      "ok": true,
+      "detail": "更正后样本核收范围共 1 卷：甲卷；乙卷为范围外卷，不计入本次核收。"
+    },
+    {
+      "name": "更正弹窗标明入口为校样交付入口",
+      "ok": true,
+      "detail": "先发样本范围更正（入口：校样交付入口）"
+    },
+    {
+      "name": "B2 为范围更正通报",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B2 百分比暂停引用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B2 范围甲在范围内",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "B2 范围乙排除",
+      "ok": true,
+      "detail": "false"
+    },
+    {
+      "name": "B1 转为历史留存",
+      "ok": true,
+      "detail": "历史 → B2"
+    },
+    {
+      "name": "统计报表列 RPT-SYN-90 且已核准",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "统计报表列 RPT-SYN-60 且为拟稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[A-mid] 学校 DOM 不出现「稽核原话密记」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[A-mid] 学校 DOM 不出现「复查讨论密记」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[A-mid] 学校 DOM 不出现「2026-12-09」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[A-mid] 学校 DOM 不出现「教务讨论日期」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "阶段标签=范围更正",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "当次通报为 B2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B2 学校页显示暂停引用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "学校页 B2 甲在范围",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "学校页 B2 乙排除",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B2 HTML 含「<strong>通报所载获准范围</strong>」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-B2.html"
+    },
+    {
+      "name": "B2 HTML 含「TB-EDITION-01-SCOPE」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-B2.html"
+    },
+    {
+      "name": "B2 HTML 含「暂停引用」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-B2.html"
+    },
+    {
+      "name": "B2 HTML 含「TB-EDITION-01-90」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-B2.html"
+    },
+    {
+      "name": "B2 HTML 含「90%」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-B2.html"
+    },
+    {
+      "name": "B2 HTML 无敏感信息「稽核原话密记」",
+      "ok": true,
+      "detail": "leak in release-pathA-school-delivery-B2.html"
+    },
+    {
+      "name": "B2 HTML 无敏感信息「复查讨论密记」",
+      "ok": true,
+      "detail": "leak in release-pathA-school-delivery-B2.html"
+    },
+    {
+      "name": "B2 HTML 无敏感信息「2026-12-09」",
+      "ok": true,
+      "detail": "leak in release-pathA-school-delivery-B2.html"
+    },
+    {
+      "name": "B2 HTML 无敏感信息「教务讨论日期」",
+      "ok": true,
+      "detail": "leak in release-pathA-school-delivery-B2.html"
+    },
+    {
+      "name": "A: 原申请办结",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A: 累计计入 1 卷",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A: 甲按原申请单办结且凭原回执",
+      "ok": true,
+      "detail": "原申请单办结·已计入 1 卷（凭回执 QS-EDITION-01-JIA，不重复验收）"
+    },
+    {
+      "name": "A: 乙未计入（范围外）",
+      "ok": true,
+      "detail": "范围外·不计入（乙卷是原通报误计的范围外卷，样本范围更正后排除；依据 TB-EDITION-01-SCOPE）"
+    },
+    {
+      "name": "A: 计数 甲1 乙0",
+      "ok": true,
+      "detail": "甲卷计入 1 次；乙卷计入 0 次；合计 1 卷"
+    },
+    {
+      "name": "教务端确认收到甲签收",
+      "ok": true,
+      "detail": "QS-EDITION-01-JIA\t甲卷\t是\t未入账\t已到达\t2026-12-11 21:04\t已收到并挂接原申请"
+    },
+    {
+      "name": "B3 修订通报含 60% 已核准",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B3 复查状态=恢复办理",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "统计报表 60% 转为已核准",
+      "ok": true,
+      "detail": "60%\n已核准\n林统计（统计员） · 2026-12-11 · 复查完成，60% 与更正范围一并核准，随整份修订通报发布。"
+    },
+    {
+      "name": "[final] 学校 DOM 不出现「稽核原话密记」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[final] 学校 DOM 不出现「复查讨论密记」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[final] 学校 DOM 不出现「2026-12-09」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[final] 学校 DOM 不出现「教务讨论日期」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "最终阶段标签=恢复办理",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "当次通报为 B3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "学校页 B3 显示 60%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B3 甲在范围",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B3 乙排除",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A: 申请保持已办结",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A: 甲原单办结仍只计一次",
+      "ok": true,
+      "detail": "原申请单办结·已计入 1 卷（凭回执 QS-EDITION-01-JIA，不重复验收）"
+    },
+    {
+      "name": "A: 乙仍范围外",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "最终计数 甲1 乙0",
+      "ok": true,
+      "detail": "甲卷计入 1 次；乙卷计入 0 次；合计 1 卷"
+    },
+    {
+      "name": "final HTML 含「<strong>通报所载获准范围</strong>」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-final.html"
+    },
+    {
+      "name": "final HTML 含「<em>更正范围生效后，按新通报范围重新核收</em>」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-final.html"
+    },
+    {
+      "name": "final HTML 含「60%」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-final.html"
+    },
+    {
+      "name": "final HTML 含「TB-EDITION-01-REV60」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-final.html"
+    },
+    {
+      "name": "final HTML 含「恢复办理」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-final.html"
+    },
+    {
+      "name": "final HTML 含「TB-EDITION-01-90」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-final.html"
+    },
+    {
+      "name": "final HTML 含「90%」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-final.html"
+    },
+    {
+      "name": "final HTML 含「school-bulletin」",
+      "ok": true,
+      "detail": "missing in release-pathA-school-delivery-final.html"
+    },
+    {
+      "name": "final HTML 无敏感信息「稽核原话密记」",
+      "ok": true,
+      "detail": "leak in release-pathA-school-delivery-final.html"
+    },
+    {
+      "name": "final HTML 无敏感信息「复查讨论密记」",
+      "ok": true,
+      "detail": "leak in release-pathA-school-delivery-final.html"
+    },
+    {
+      "name": "final HTML 无敏感信息「2026-12-09」",
+      "ok": true,
+      "detail": "leak in release-pathA-school-delivery-final.html"
+    },
+    {
+      "name": "final HTML 无敏感信息「教务讨论日期」",
+      "ok": true,
+      "detail": "leak in release-pathA-school-delivery-final.html"
+    },
+    {
+      "name": "回执弹窗指向 B1 原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "回执原文仍为 90%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "回执原文保留原范围（乙当时计入=true）",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "回执冻结原文不含后来的 60%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[receipt-modal] 学校 DOM 不出现「稽核原话密记」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[receipt-modal] 学校 DOM 不出现「复查讨论密记」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[receipt-modal] 学校 DOM 不出现「2026-12-09」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[receipt-modal] 学校 DOM 不出现「教务讨论日期」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "历史列表可回查 B1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "proof-entry HTML 含「<strong>通报所载获准范围</strong>」",
+      "ok": true,
+      "detail": "missing in release-pathA-proof-EDITION-01.html"
+    },
+    {
+      "name": "proof-entry HTML 含「school-bulletin」",
+      "ok": true,
+      "detail": "missing in release-pathA-proof-EDITION-01.html"
+    },
+    {
+      "name": "proof-entry HTML 含「60%」",
+      "ok": true,
+      "detail": "missing in release-pathA-proof-EDITION-01.html"
+    },
+    {
+      "name": "proof-entry HTML 含「TB-EDITION-01-REV60」",
+      "ok": true,
+      "detail": "missing in release-pathA-proof-EDITION-01.html"
+    },
+    {
+      "name": "proof-entry HTML 无敏感信息「稽核原话密记」",
+      "ok": true,
+      "detail": "leak in release-pathA-proof-EDITION-01.html"
+    },
+    {
+      "name": "proof-entry HTML 无敏感信息「复查讨论密记」",
+      "ok": true,
+      "detail": "leak in release-pathA-proof-EDITION-01.html"
+    },
+    {
+      "name": "proof-entry HTML 无敏感信息「2026-12-09」",
+      "ok": true,
+      "detail": "leak in release-pathA-proof-EDITION-01.html"
+    },
+    {
+      "name": "proof-entry HTML 无敏感信息「教务讨论日期」",
+      "ok": true,
+      "detail": "leak in release-pathA-proof-EDITION-01.html"
+    },
+    {
+      "name": "浏览器无未捕获页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "浏览器控制台无错误资源/脚本",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "downloads": [
+    "/workspace/verify/artifacts/release-pathA-school-delivery-B1.html",
+    "/workspace/verify/artifacts/release-pathA-school-delivery-B2.html",
+    "/workspace/verify/artifacts/release-pathA-school-delivery-final.html",
+    "/workspace/verify/artifacts/release-pathA-proof-EDITION-01.html"
+  ]
+}

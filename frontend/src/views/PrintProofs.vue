@@ -1,7 +1,10 @@
 <template>
   <section class="page">
     <header class="page-head">
-      <div><h2>印制校样</h2><p class="page-desc">登记校样、核对印制范围并签发考生版。</p></div>
+      <div>
+        <h2>印制校样</h2>
+        <p class="page-desc">登记校样、核对印制范围并签发考生版；下载的交付 HTML 保留获准正文与强调，并附试卷所附可公开学校通报。</p>
+      </div>
     </header>
     <form class="filter-bar" @submit.prevent="register">
       <label class="filter-item">试卷号<input v-model.trim="draft.paper" required></label>
@@ -27,27 +30,35 @@
         <tr v-if="!proofs.length"><td colspan="7">暂无校样</td></tr>
       </tbody>
     </table></div>
-    <form class="filter-bar" @submit.prevent="issue">
+    <form class="filter-bar delivery-bar" @submit.prevent="issue">
       <label class="filter-item">签发试卷号
         <select v-model="issuePaper" required><option disabled value="">选择试卷</option><option v-for="paper in papers" :key="paper">{{ paper }}</option></select>
       </label>
-      <button class="btn" type="submit" :disabled="!available.length">下载考生校样</button>
-      <p aria-live="polite">{{ available.length }} 题可签发</p>
+      <button class="btn primary" type="submit" :disabled="!available.length">下载考生校样（附学校通报）</button>
+      <button class="btn" type="button" data-testid="open-school-entry" @click="openSchoolEntry">打开学校交付入口</button>
+      <button class="btn" type="button" data-testid="start-correction-from-proof-entry" @click="startCorrectionFromEntry">从本入口发起学校更正</button>
+      <p aria-live="polite">{{ available.length }} 题可签发；通报取教务发布看板当前公开版本</p>
     </form>
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { proofHTML } from '@/proof/content'
-import { listProofs, markProof, registerProof } from '@/proof/records'
+import { ensureSeedProofs, listProofs, markProof, registerProof } from '@/proof/records'
 import type { ProofInput, ProofStatus } from '@/proof/records'
 import { downloadPrintDocument, printableProofs } from '@/proof/printing'
+import { buildBulletinSectionHTML } from '@/publish/delivery-html'
+import { deriveSchoolView } from '@/publish/model'
+import { loadPublishState } from '@/publish/store'
 
+const router = useRouter()
+ensureSeedProofs(false)
 const draft = reactive<ProofInput>({ paper: '', number: '', body: '', audience: '考生', note: '' })
 const proofs = ref(listProofs())
 const message = ref('')
-const issuePaper = ref('')
+const issuePaper = ref('EDITION-01')
 const papers = computed(() => Array.from(new Set(proofs.value.map(proof => proof.paper))))
 const available = computed(() => printableProofs(proofs.value, issuePaper.value))
 
@@ -78,7 +89,25 @@ function issue(): void {
     message.value = '当前试卷没有可签发考生校样'
     return
   }
-  downloadPrintDocument(latest, issuePaper.value)
-  message.value = '已下载考生校样'
+  // 附带当前公开通报片段（严格投影，不含稽核原话与讨论日期）。
+  const publishState = loadPublishState()
+  const bulletinSection = buildBulletinSectionHTML(publishState, deriveSchoolView(publishState))
+  downloadPrintDocument(latest, issuePaper.value, bulletinSection)
+  message.value = '已下载考生校样：保留获准正文与强调，并附当次公开学校通报'
+}
+
+function openSchoolEntry(): void {
+  const paper = issuePaper.value || 'EDITION-01'
+  void router.push({ path: '/school', query: { paper } })
+}
+
+function startCorrectionFromEntry(): void {
+  const paper = issuePaper.value || 'EDITION-01'
+  void router.push({ path: '/publish-board', query: { paper, start: 'correction', entry: 'print-proofs' } })
 }
 </script>
+
+<style scoped>
+.delivery-bar { align-items: flex-end; }
+.delivery-bar p { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--muted, #50665e); }
+</style>

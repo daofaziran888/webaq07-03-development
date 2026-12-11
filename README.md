@@ -76,3 +76,20 @@ npm run build
 在「印制校样」登记试卷号、题号、正文和用途。校样预览保留段落、强调和列表，按题准印或退回。选择签发试卷后，下载的考生校样只包含该卷用途为考生且已准印的题目，内部备注保留在本地工作台。
 
 维护人员在 `frontend` 目录执行 `INTERNAL_DEBUG=1 npm run build`，然后执行 `npm run publish-proof -- EDITION-01` 生成一次印次交付。部署只使用 `proof-releases/EDITION-01/public`。同一印次的 `private` 保存构建调试资料和签发回执，应留在维护端。已签发印次目录不会被同名指令覆盖。维护人员可以执行 `npm run locate-proof -- proof-releases/EDITION-01 assets/<脚本名>.js <行号> <列号>`，按签发回执核对脚本和调试资料并定位源码。
+
+## 教务发布看板与学校通报
+
+侧边栏「教务发布看板」（路由 `/publish-board`，`frontend/src/views/PublishBoard.vue`）新增学校通报视图；「学校交付页」（路由 `/school`，`frontend/src/views/SchoolDelivery.vue`，另有独立多页入口 `frontend/school.html`，构建为 `public/school.html`）是学校沿现有校样交付入口使用的公开页面。印制校样页的「打开学校交付入口」「从本入口发起学校更正」与看板共用同一数据层；下载的考生校样 HTML 也会附加当前公开通报章节。
+
+合成场景以试卷号 `EDITION-01` 播种（首次打开写入通报数据键 `exam-proof-desk:publish-bulletin-v1`，并联动播种合成校样、统计报表 `RPT-SYN-90`/`RPT-SYN-60`、质量稽核与复核记录）：
+
+1. 稽核合格且 90% 已核准后，教务员在看板签发原 90% 通报 `TB-EDITION-01-90`（原范围误写为甲卷、乙卷 2 卷）；学校从校样交付入口打开，登记指向该版原文的通报回执，创建覆盖甲、乙的原核收申请 `HS-EDITION-01-A01`，并登记甲卷已核验但在途的签收 `QS-EDITION-01-JIA`。
+2. 主管登记「需复查，教务讨论」（讨论日期等内部信息只在看板维护区），统计员保存拟稿 60%（仍列统计报表、不签发），稽核员已单独确认卷数更正（仅甲卷在范围，乙卷排除）。
+3. 从原通报发起更正有两条路径：
+   - 路径 A「先发样本范围更正」：签发 `TB-EDITION-01-SCOPE`，学校按新范围核收、90% 百分比暂停引用；持原申请再办时甲凭原回执由原单办结计一次，乙不计入。
+   - 路径 B「先停用原通报」：B1 置为已停用，学校看到暂停提示；持原申请再办时留住甲的已核验回执、原申请暂挂且不新发甲结果，乙被挡住；60% 与范围一并核准后签发 `TB-EDITION-01-REV60`，学校凭同一暂挂申请续办甲，甲只记一次，乙按新范围排除。
+4. 历史通报与历史回执永久保留并可回查冻结原文；复查期间不新签发 90% 或 60%。
+
+公开投影只含获准汇总、样本范围与复查状态（`frontend/src/publish/model.ts` 的快照与纯文本投影、`frontend/src/publish/delivery-html.ts`），稽核原话与讨论日期等内部字段不进入学校页面 DOM 或下载 HTML；校样正文仍经 `frontend/src/proof/content.ts` 的标签白名单消毒并保留 `P/BR/EM/STRONG/OL/UL/LI` 强调。看板右上「重置合成场景」可回到起点重走。
+
+状态机单测见 `frontend/src/publish/__tests__/bulletin-flow.test.ts`（`npm test`，全量 77 个用例）；两条路径的 Playwright 端到端核对脚本、报告、截图与下载 HTML 在 `/workspace/verify/`（`e2e_scenario.py`、`serve_release.py`、`VERIFICATION.md`）。

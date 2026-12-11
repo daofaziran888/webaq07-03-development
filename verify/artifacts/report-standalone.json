@@ -1,0 +1,37 @@
+{
+  "tag": "standalone-school-html",
+  "ok": true,
+  "checks": [
+    {
+      "name": "school.html 独立入口渲染校样强调",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全新上下文初始无通报空态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "school.html DOM 无「稽核原话密记」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "school.html DOM 无「复查讨论密记」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "school.html DOM 无「2026-12-09」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "school.html DOM 无「教务讨论日期」",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "page_errors": []
+}
